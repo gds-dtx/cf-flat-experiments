@@ -526,7 +526,7 @@ function renderChrome(inner){
 function route(){
   const h = (location.hash || '#/all-screens').replace(/^#\/?/, '');
   const key = h === '' ? 'all-screens' : h;
-  state.screen = RENDER[key] ? key : 'all-screens';
+  state.screen = Object.hasOwn(RENDER, key) && RENDER[key] ? key : 'all-screens';
   document.getElementById('app').innerHTML = renderChrome(RENDER[state.screen]());
   const t = SCREENS[state.screen];
   document.title = (t ? t.title : 'Prototype components');

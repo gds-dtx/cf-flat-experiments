@@ -315,7 +315,7 @@ function renderChrome(inner){
 
 function route(){
   const key = (location.hash || '#/all-screens').replace(/^#\/?/, '') || 'all-screens';
-  state.screen = RENDER[key] ? key : 'all-screens';
+  state.screen = Object.hasOwn(RENDER, key) && RENDER[key] ? key : 'all-screens';
   document.getElementById('app').innerHTML = renderChrome(RENDER[state.screen]());
   document.title = (SCREENS[state.screen] ? SCREENS[state.screen].title : 'All screens') + ' – ' + SERVICE_NAME + ' (prototype)';
   window.scrollTo(0,0);

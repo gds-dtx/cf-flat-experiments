@@ -1363,8 +1363,9 @@ function renderChrome(inner, screen){
 function route(){
   const key = (location.hash || '#/all-screens').replace(/^#\/?/, '') || 'all-screens';
   const [base, param] = key.split('/');
-  const screen = RENDER[key] || RENDER[base+'/*'] || RENDER['all-screens'];
-  const keyUsed = (RENDER[key] || RENDER[base+'/*']) ? key : 'all-screens';
+  const own = k => Object.hasOwn(RENDER, k) ? RENDER[k] : null;
+  const screen = own(key) || own(base+'/*') || RENDER['all-screens'];
+  const keyUsed = (own(key) || own(base+'/*')) ? key : 'all-screens';
   if(state.lastKey !== keyUsed){ state.errors = null; state.form = {}; }
   state.lastKey = keyUsed;
   const title = typeof screen.title === 'function' ? screen.title(param) : screen.title;

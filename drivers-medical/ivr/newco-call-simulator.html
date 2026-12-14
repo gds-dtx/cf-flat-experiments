@@ -622,7 +622,7 @@ function words(t){ return t.split(/\s+/).filter(Boolean).length; }
 function promptOf(id){
   const n = NODE[id];
   if(n.sc && n.sc.length){ const s=SCRIPTS[n.sc[0]]; return {text:s.t, kind:s.src, who:s.who==="Agent"?"newco":"ivr", sc:n.sc[0]}; }
-  if(ASIS[id]) return {text:typeof ASIS[id]==="function"?ASIS[id]():ASIS[id], kind:"asis", who:"ivr"};
+  if(Object.hasOwn(ASIS,id) && ASIS[id]) return {text:typeof ASIS[id]==="function"?ASIS[id]():ASIS[id], kind:"asis", who:"ivr"};
   if(GAP[id])  return {text:GAP[id], kind:"gap", who:"ivr"};
   return null;
 }
@@ -785,7 +785,7 @@ async function go(id){
   if(n.type==="go") return go(n.to);
 
   if(n.type==="q"){
-    if(SYSTEM[id]){
+    if(Object.hasOwn(SYSTEM,id) && SYSTEM[id]){
       const r = SYSTEM[id]();
       if(r.gap) gap(r.gap);
       log({t:"sys", node:id, text:n.l+" "+r.a+(r.why?" ("+r.why+")":"")});
@@ -1304,7 +1304,7 @@ function renderChrome(inner){
 let lastKey = null;
 function router(){
   const parts = (location.hash||"#/all-screens").replace(/^#\/?/,"").split("/");
-  let screen = RENDER[parts[0]] ? parts[0] : "all-screens";
+  let screen = Object.hasOwn(RENDER,parts[0]) && RENDER[parts[0]] ? parts[0] : "all-screens";
   const key = parts.join("/");
   if(key!==lastKey){
     hangUpQuietly();
