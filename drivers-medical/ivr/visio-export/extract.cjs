@@ -1,6 +1,6 @@
 const fs=require('fs');
 const html=fs.readFileSync(process.env.MAP||process.argv[2],'utf8');
-const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)].map(m=>m[1]);
 const module_={exports:{}}; new Function('module','exports',scripts[0])(module_,module_.exports);
 const dagre=module_.exports;
 const app=scripts[1];
